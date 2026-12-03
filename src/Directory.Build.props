@@ -1,0 +1,36 @@
+<Project>
+
+  <!-- 두 모드 공통 빌드 설정.
+       참조 DLL은 게임 폴더에 BepInEx 6.0.0-pre.1 을 설치하고 게임을 한 번 실행해야 생긴다 (BepInEx\unhollowed). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <SanabiGameDir Condition="'$(SanabiGameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SANABI</SanabiGameDir>
+    <!-- -p:Deploy=true 로 빌드하면 게임의 BepInEx\plugins 로 바로 복사 -->
+    <Deploy Condition="'$(Deploy)' == ''">false</Deploy>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core"><HintPath>$(SanabiGameDir)\BepInEx\core\BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.IL2CPP"><HintPath>$(SanabiGameDir)\BepInEx\core\BepInEx.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(SanabiGameDir)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnhollowerBaseLib"><HintPath>$(SanabiGameDir)\BepInEx\core\UnhollowerBaseLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnhollowerRuntimeLib"><HintPath>$(SanabiGameDir)\BepInEx\core\UnhollowerRuntimeLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(SanabiGameDir)\BepInEx\unhollowed\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SanabiGameDir)\BepInEx\unhollowed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(SanabiGameDir)\BepInEx\unhollowed\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(SanabiGameDir)\BepInEx\unhollowed\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(SanabiGameDir)\BepInEx\unhollowed\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(SanabiGameDir)\BepInEx\unhollowed\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="DeployToPlugins" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SanabiGameDir)\BepInEx\plugins" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) -> $(SanabiGameDir)\BepInEx\plugins" />
+  </Target>
+
+</Project>
